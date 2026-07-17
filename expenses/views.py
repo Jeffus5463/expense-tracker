@@ -8,8 +8,9 @@ from django.urls import reverse
 def add_expense(request):
     if request.method == "POST":
         amount = request.POST.get("amount")
-        description = request.POST.get("description", "Other")
-        Expense.objects.create(amount=amount, description=description,date=date.today())
+        category = request.POST.get("category", "Other")
+        description = request.POST.get("description", "description")
+        Expense.objects.create(amount=amount, category=category, description=description,date=date.today())
         return redirect(reverse("list_expenses") + "?new=1")
     return render(request, "expenses/add.html")
 
@@ -85,6 +86,7 @@ def edit_expense(request, id):
 
     if request.method == "POST":
         expense.amount = request.POST.get("amount")
+        expense.category = request.POST.get("category", expense.category) 
         expense.description = request.POST.get("description", expense.description)
         expense.save()
         return redirect("list_expenses")
